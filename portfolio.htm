@@ -128,6 +128,38 @@ j=d.createElement(s),dl=l!="dataLayer"?"&l="+l:"";j.async=true;j.src=
       flex-shrink: 0;
     }
 
+    .project-photos {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .project-photos a {
+      display: block;
+      flex: 1 1 calc(50% - 10px);
+      min-width: 140px;
+      border-radius: 6px;
+      overflow: hidden;
+      line-height: 0;
+    }
+
+    .project-photos img {
+      width: 100%;
+      height: 160px;
+      object-fit: cover;
+      display: block;
+      transition: transform var(--transition, 0.2s ease);
+      border-radius: 6px;
+    }
+
+    .project-photos a:hover img {
+      transform: scale(1.03);
+    }
+
+    @media (max-width: 600px) {
+      .project-photos a { flex: 1 1 100%; }
+    }
+
     .tech-tag {
       display: inline-block;
       margin-top: 10px;
@@ -282,6 +314,190 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
               </div>
 
               <span class="tech-tag">React · react-bootstrap · Python / Flask · Node / Express / Knex · PostgreSQL · AWS RDS · Google Maps API</span>
+            </div>
+
+          </div><!-- /project-entry -->
+
+
+          <!-- -----------------------------------------------
+               PROJECT 2 — GioKaraoke
+               Tech: Node.js · Python / FastAPI · Meilisearch
+                     FFmpeg · yt-dlp · Docker Compose
+          ----------------------------------------------- -->
+          <div class="project-entry">
+
+            <div class="project-badge">
+              <a
+                href="https://github.com/giochajon/gioKaraoke"
+                target="_blank"
+                class="proj-circle proj-red"
+                aria-label="GioKaraoke on GitHub"
+              >
+                GioKaraoke
+              </a>
+            </div>
+
+            <div class="project-text">
+              <h3>GioKaraoke — Self-Hosted Karaoke &amp; Music Platform</h3>
+
+              <p>
+                GioKaraoke is a fully self-hosted, containerized karaoke and music
+                platform that lets you search a local library of songs, queue tracks,
+                and display synchronized lyrics in the browser — no third-party
+                service required. The project grew out of a personal need for a
+                reliable, private karaoke system and evolved into a feature-complete
+                application with four distinct modules: a CDG karaoke player with
+                synchronized lyrics, a music library with album art and lyrics
+                fetching, a YouTube-to-MP3 converter with AI audio enhancement, and
+                a karaoke creator that performs vocal separation and generates
+                scrolling-lyric MP4 files from any MP3.
+              </p>
+
+              <p>
+                The architecture is a three-service Docker Compose stack. A
+                Node.js 20 / Express API handles the front-end, queue management,
+                and playback controls. A Python 3.11 / FastAPI processor owns the
+                heavyweight tasks: running FFmpeg and yt-dlp for audio extraction,
+                calling Whisper for AI transcription when lyrics are unavailable,
+                and invoking audio-separator for vocal isolation. Meilisearch
+                provides instant full-text search across the song library, including
+                format filtering. The vanilla JavaScript front-end renders CDG
+                karaoke graphics on a canvas element and adapts responsively to any
+                screen size.
+              </p>
+
+              <p>
+                Additional integrations include the lyrics.ovh and lrclib.net APIs
+                for lyric sourcing, the iTunes Search API for album art, and
+                configurable HTTP Basic Auth to restrict access when the server is
+                exposed on a local network. The converter supports bitrate selection
+                (128 / 192 / 320 kbps), playlist downloads of up to 50 videos, and
+                real-time pipeline progress tracking in the browser.
+              </p>
+
+              <!-- Screenshot gallery -->
+              <div class="project-photos" style="margin-top:20px;">
+                <a href="assets/KaraScreen.jpg" target="_blank">
+                  <img src="assets/KaraScreen.jpg" alt="GioKaraoke — Karaoke player screen">
+                </a>
+                <a href="assets/KaraMusic.jpg" target="_blank">
+                  <img src="assets/KaraMusic.jpg" alt="GioKaraoke — Music library">
+                </a>
+                <a href="assets/KaraYoutube.jpg" target="_blank">
+                  <img src="assets/KaraYoutube.jpg" alt="GioKaraoke — YouTube to MP3 converter">
+                </a>
+                <a href="assets/KaraCreate.jpg" target="_blank">
+                  <img src="assets/KaraCreate.jpg" alt="GioKaraoke — Karaoke creator">
+                </a>
+              </div>
+
+              <!-- Architecture PDF -->
+              <p style="margin-top:12px; font-size:13px;">
+                <a
+                  href="https://drive.google.com/file/d/1BFtpRaUU4CDRiqRd2IoVfshGbLL8Qd5n/view"
+                  target="_blank"
+                  style="color:var(--clr-accent-teal-dk); font-weight:600;"
+                >&#128196; System Architecture Diagram (PDF) ↗</a>
+              </p>
+
+              <p style="margin-top:12px;">
+                <a
+                  href="https://github.com/giochajon/gioKaraoke"
+                  target="_blank"
+                  style="color:var(--clr-accent-teal-dk); font-weight:600;"
+                >Source code on GitHub ↗</a>
+              </p>
+
+              <span class="tech-tag">Node.js / Express · Python / FastAPI · Meilisearch · FFmpeg · yt-dlp · Docker Compose · Whisper AI · Vanilla JS</span>
+            </div>
+
+          </div><!-- /project-entry -->
+
+
+          <!-- -----------------------------------------------
+               PROJECT 3 — Local Network Monitoring Stack
+               Tech: Nagios · Prometheus · Grafana · Docker Compose
+          ----------------------------------------------- -->
+          <div class="project-entry">
+
+            <div class="project-badge">
+              <a
+                href="https://github.com/giochajon/nagiosGraphana"
+                target="_blank"
+                class="proj-circle proj-teal"
+                aria-label="nagiosGraphana on GitHub"
+              >
+                Home Network Monitor
+              </a>
+            </div>
+
+            <div class="project-text">
+              <h3>Local Network Monitoring — Nagios · Prometheus · Grafana Stack</h3>
+
+              <p>
+                Running a home server means caring about uptime, resource consumption,
+                and early warning when something goes wrong. This project is a
+                self-contained Docker Compose stack that brings professional-grade
+                observability to a local network, combining three battle-tested
+                open-source tools into a single, easy-to-deploy solution: Nagios for
+                host-status alerting, Prometheus for time-series metrics collection,
+                and Grafana for rich, interactive dashboards.
+              </p>
+
+              <p>
+                The stack monitors every host on the network using lightweight agents:
+                <code>node_exporter</code> and NRPE on Linux machines, and
+                <code>windows_exporter</code> with NSClient++ on Windows hosts. Each
+                target is continuously checked for reachability (ICMP ping), CPU,
+                memory, disk, and swap utilisation, active processes, and — on Windows
+                — service health status. The host machine itself is automatically
+                included as <em>localhost</em> with no additional configuration.
+              </p>
+
+              <p>
+                A key design goal was operational simplicity: the entire set of
+                monitored hosts is defined in a single YAML file, from which Nagios
+                and Prometheus configurations are auto-generated. Adding a new machine
+                to the network requires editing one file and restarting the stack.
+                Two pre-built Grafana dashboards ship with the project, each featuring
+                a host-selection dropdown so you can switch between machines without
+                leaving the browser. Services are exposed on clearly documented local
+                ports — Grafana on 8069, Nagios on 8068, Prometheus on 9090 — with
+                default credentials ready for immediate use after a single
+                <code>docker compose up</code>.
+              </p>
+
+              <!-- Screenshot gallery -->
+              <div class="project-photos" style="margin-top:20px;">
+                <a href="assets/nagios.jpg" target="_blank">
+                  <img src="assets/nagios.jpg" alt="Nagios host monitoring dashboard">
+                </a>
+                <a href="assets/grafana.jpg" target="_blank">
+                  <img src="assets/grafana.jpg" alt="Grafana metrics dashboard">
+                </a>
+                <a href="assets/ngarch.jpg" target="_blank">
+                  <img src="assets/ngarch.jpg" alt="Stack architecture overview">
+                </a>
+              </div>
+
+              <!-- Architecture PDF -->
+              <p style="margin-top:12px; font-size:13px;">
+                <a
+                  href="https://drive.google.com/file/d/1y7hsRgiQDOO4Eafkdesv0gVsfEvofiPc/view"
+                  target="_blank"
+                  style="color:var(--clr-accent-teal-dk); font-weight:600;"
+                >&#128196; System Architecture Diagram (PDF) ↗</a>
+              </p>
+
+              <p style="margin-top:8px; font-size:13px;">
+                <a
+                  href="https://github.com/giochajon/nagiosGraphana"
+                  target="_blank"
+                  style="color:var(--clr-accent-teal-dk); font-weight:600;"
+                >Source code on GitHub ↗</a>
+              </p>
+
+              <span class="tech-tag">Nagios · Prometheus · Grafana · Docker Compose · node_exporter · NRPE · windows_exporter</span>
             </div>
 
           </div><!-- /project-entry -->
