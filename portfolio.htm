@@ -504,6 +504,87 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 
           <!-- -----------------------------------------------
+               PROJECT 4 — TransmissionManager
+               Tech: Python · Flask · Transmission RPC
+          ----------------------------------------------- -->
+          <div class="project-entry">
+
+            <div class="project-badge">
+              <a
+                href="https://github.com/giochajon/pythonStuff/tree/master/2026/transmiscripts"
+                target="_blank"
+                class="proj-circle proj-gold"
+                aria-label="TransmissionManager on GitHub"
+              >
+                Transmission Manager
+              </a>
+            </div>
+
+            <div class="project-text">
+              <h3>TransmissionManager — Torrent Ratio Monitor &amp; Bulk Manager</h3>
+
+              <p>
+                <em>Built as a learning exercise in Python backend/frontend development
+                and the Transmission RPC interface — sample torrents were used
+                strictly for testing purposes. This project does not condone piracy
+                in any form.</em>
+              </p>
+
+              <p>
+                TransmissionManager is a lightweight web dashboard built on top of the
+                Transmission BitTorrent client's JSON-RPC API. It was created to
+                explore two things: how to integrate a Python backend with a REST-style
+                RPC interface, and how to build a reactive front-end that reflects live
+                server state without a heavy JavaScript framework. The practical problem
+                it solves is real — any long-running Transmission instance accumulates
+                orphaned entries (torrents whose data was moved, renamed, or deleted on
+                disk), mismatched entries (incomplete downloads left behind after a
+                settings change), and torrents that have exceeded their seeding ratio
+                limit and can safely be removed.
+              </p>
+
+              <p>
+                The Python / Flask backend authenticates with the local Transmission
+                daemon via the <code>transmission-rpc</code> library, polling for
+                per-torrent fields: name, ratio, status, download path, and whether the
+                data files still exist on disk. The front-end renders the torrent list
+                in a sortable table and highlights problem categories — orphaned,
+                ratio-exceeded, and stalled — with colour-coded badges. A bulk-action
+                toolbar lets you select multiple entries and issue a single remove (with
+                optional data deletion) or ratio-reset command in one click, keeping
+                the daemon's queue clean without opening the Transmission GUI.
+              </p>
+
+              <p>
+                The project served as hands-on practice connecting a Python HTTP server
+                to an RPC interface, managing session tokens (the Transmission API
+                requires a <code>X-Transmission-Session-Id</code> header that rotates
+                on each restart), and structuring a small Flask application with clean
+                separation between the API proxy layer and the rendered view.
+              </p>
+
+              <!-- Screenshot gallery -->
+              <div class="project-photos" style="margin-top:20px;">
+                <a href="assets/transmanager.jpg" target="_blank">
+                  <img src="assets/transmanager.jpg" alt="TransmissionManager dashboard — torrent ratio and status overview">
+                </a>
+              </div>
+
+              <p style="margin-top:12px;">
+                <a
+                  href="https://github.com/giochajon/pythonStuff/tree/master/2026/transmiscripts"
+                  target="_blank"
+                  style="color:var(--clr-accent-teal-dk); font-weight:600;"
+                >Source code on GitHub ↗</a>
+              </p>
+
+              <span class="tech-tag">Python · Flask · Transmission RPC · transmission-rpc · Vanilla JS · HTML / CSS</span>
+            </div>
+
+          </div><!-- /project-entry -->
+
+
+          <!-- -----------------------------------------------
                ADD MORE PROJECTS HERE
                Copy the project-entry block above and edit.
           ----------------------------------------------- -->
